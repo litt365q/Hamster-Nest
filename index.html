@@ -270,6 +270,22 @@ body.nav-open .nav-panel{transform:translateX(0);}
   </div>
 
   <div class="np-group">
+    <div class="np-group-label">小窝三层</div>
+    <a class="np-item" data-home-page="page1" href="#/home">
+      <span class="np-ic" style="background:#FBD3E0;" aria-hidden="true">🏠</span>
+      <span class="np-txt"><span class="np-nm">Page 1</span><span class="np-ds">小窝主页 · 第一屏</span></span>
+    </a>
+    <a class="np-item" data-home-page="page2" href="#/home">
+      <span class="np-ic" style="background:#F4E6BC;" aria-hidden="true">🏠</span>
+      <span class="np-txt"><span class="np-nm">Page 2</span><span class="np-ds">小窝主页 · 第二屏</span></span>
+    </a>
+    <a class="np-item" data-home-page="page3" href="#/home">
+      <span class="np-ic" style="background:#D8E7F7;" aria-hidden="true">🏠</span>
+      <span class="np-txt"><span class="np-nm">Page 3</span><span class="np-ds">小窝主页 · 第三屏</span></span>
+    </a>
+  </div>
+
+  <div class="np-group">
     <div class="np-group-label">各屋随便进</div>
     <a class="np-item" href="https://herculeswikibroswer.top:8901/ip/">
       <span class="np-ic" style="background:#F2D7D3;" aria-hidden="true">🧸</span>
@@ -374,6 +390,21 @@ body.nav-open .nav-panel{transform:translateX(0);}
   var week = ['周日','周一','周二','周三','周四','周五','周六'][d.getDay()];
   var dt = document.getElementById('npDate');
   if(dt) dt.textContent = d.getFullYear() + ' 年 ' + (d.getMonth()+1) + ' 月 ' + d.getDate() + ' 日 · ' + week;
+  /* 小窝三层：一格一页 —— 先记停驻页，再进 #/home；已在主页时用事件原地切页 */
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('[data-home-page]') : null;
+    if(!el) return;
+    e.preventDefault();
+    var page = el.getAttribute('data-home-page');
+    try { localStorage.setItem('hamster_home_active_page_v1', page); } catch(err) {}
+    window.dispatchEvent(new CustomEvent('hamster-home-goto-page', {detail: page}));
+    document.body.classList.remove('nav-open');
+    panel.setAttribute('aria-hidden','true');
+    if(trig) trig.setAttribute('aria-expanded','false');
+    if(location.hash !== '#/home' && location.hash !== '#/home/') {
+      location.hash = '#/home';
+    }
+  });
 })();
 </script>
 </body>

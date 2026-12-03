@@ -30,6 +30,7 @@ import {
 } from "../storage/homeLayout";
 import SyzygyFeedEntryCard from "../components/SyzygyFeedEntryCard";
 import "./HomePage.css";
+import "./HomePage.toy.css";
 
 type HomePageProps = {
   user: User | null;
@@ -870,6 +871,20 @@ const HomePage = ({ user, onOpenChat, hasUnreadLetters = false, mode = "default"
     setActivePage(page);
     saveActiveHomeLayoutPage(page);
   };
+
+  // 门厅抽屉「小窝三层」：一格一页。抽屉点击时已写入停驻页并派发本事件；
+  // 冷启动进 #/home 时由 useState 初始化读取 localStorage，两条路都落到同一页。
+  useEffect(() => {
+    const goToPage = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail;
+      if (detail === "page1" || detail === "page2" || detail === "page3") {
+        setActivePage(detail);
+        saveActiveHomeLayoutPage(detail);
+      }
+    };
+    window.addEventListener("hamster-home-goto-page", goToPage);
+    return () => window.removeEventListener("hamster-home-goto-page", goToPage);
+  }, []);
 
   const canAddWidget = decoratedWidgetCount < MAX_WIDGETS;
   const showSettingsPanel = isSettingsPage

@@ -1,0 +1,346 @@
+/*
+ * TOY.OS 我流 · 主页重构
+ * 原体系：背景画 + 中间抠一个玻璃 dock，1 page = 1 dock。
+ * 新体系：奶白纸底留白 + 低饱和线条卡片，1 page = 门厅抽屉的一格；
+ *         组件（时钟、分页、组件卡、图标格）保留，全部适配新布局。
+ * 本文件在 HomePage.css 之后引入，仅覆盖视觉层，不动交互逻辑。
+ */
+
+.home-page {
+  background:
+    var(--home-background-image) center / cover no-repeat,
+    #faf7f1;
+  padding: 1.1rem 1rem calc(1.4rem + env(safe-area-inset-bottom));
+}
+
+/* 原手机壳与抠屏遮罩退场：改为敞开式纸面 */
+.home-page .phone-shell {
+  width: min(560px, 100%);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.phone-shell__mask {
+  display: none;
+}
+
+.phone-shell__content {
+  padding: 0.35rem 0.2rem 1rem;
+}
+
+/* ── 页头：时钟与日期 ── */
+.home-header h1 {
+  color: #5c4f45;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.home-header p {
+  color: #9a8c7e;
+  letter-spacing: 0.08em;
+}
+
+.edit-button {
+  border: 1.5px solid #e9dfd2;
+  background: rgba(255, 255, 255, 0.86);
+  color: #5c4f45;
+  box-shadow: 0 2px 8px rgba(107, 93, 82, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.edit-button:hover {
+  border-color: #d9a29a;
+}
+
+.home-notice {
+  color: #9a8c7e;
+}
+
+/* ── 分页药丸：Page 1 / 2 / 3（与门厅抽屉三格同源） ── */
+.home-page-switch {
+  justify-self: center;
+  justify-content: center;
+  border: 1.5px solid #e9dfd2;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 2px 8px rgba(107, 93, 82, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.home-page-switch button {
+  color: #9a8c7e;
+}
+
+.home-page-switch button.active {
+  background: #f2d7d3;
+  color: #5c4f45;
+}
+
+.home-mode-toggle {
+  border: 1.5px solid #e9dfd2;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.home-mode-toggle button {
+  color: #9a8c7e;
+}
+
+.home-mode-toggle button.active {
+  background: #f2d7d3;
+  color: #5c4f45;
+}
+
+/* ── 卡片：玻璃 → 奶白纸卡 ── */
+.home-page .glass-card {
+  border-radius: 18px;
+  border: 1.5px solid #e9dfd2;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(107, 93, 82, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.widget-toolbar,
+.appearance-toolbar,
+.icon-editor-toolbar {
+  color: #5c4f45;
+}
+
+.appearance-toolbar h2,
+.icon-editor-toolbar h2 {
+  color: #5c4f45;
+}
+
+.appearance-toolbar label,
+.icon-editor-toolbar label,
+.widget-controls label,
+.background-controls span {
+  color: #9a8c7e;
+}
+
+.widget-controls select {
+  border: 1.5px solid #e9dfd2;
+  background: #ffffff;
+  color: #5c4f45;
+}
+
+.widget-upload {
+  border: 1.5px solid #e9dfd2;
+  background: #ffffff;
+  color: #5c4f45;
+}
+
+.primary,
+.ghost {
+  border: 1.5px solid #e9dfd2;
+  background: rgba(255, 255, 255, 0.86);
+  color: #5c4f45;
+}
+
+.ghost:hover {
+  border-color: #d9a29a;
+}
+
+/* ── 打卡卡：低饱和粉 ── */
+.checkin-streak-hero {
+  color: #9a8c7e;
+}
+
+.checkin-streak-hero strong {
+  color: #d9a29a;
+}
+
+.checkin-metrics-mini {
+  color: #9a8c7e;
+}
+
+.checkin-stamp-button {
+  border: 1.5px solid #efd5d0;
+  color: #5c4f45;
+  background: linear-gradient(to right, #fbf3ef, #f2d7d3);
+  box-shadow: 0 3px 10px rgba(217, 162, 154, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.checkin-stamp-button.unchecked {
+  background: linear-gradient(to right, #fbf3ef, #f2d7d3);
+  color: #5c4f45;
+}
+
+.checkin-stamp-button.checked {
+  background: linear-gradient(to right, #fbf3ef, #f6e3df);
+  color: #5c4f45;
+}
+
+.weekly-day-item small {
+  color: #9a8c7e;
+}
+
+.weekly-dot.unchecked {
+  border: 1.5px dashed #e9dfd2;
+}
+
+.weekly-dot.checked {
+  border: 1.5px solid #d9a29a;
+  background: #f2d7d3;
+  color: #ffffff;
+}
+
+.weekly-dot.today {
+  box-shadow: 0 0 0 3px rgba(217, 162, 154, 0.18);
+}
+
+/* ── 图标格：与门厅抽屉 np-ic 同款（白底细线小圆角） ── */
+.app-icon-button {
+  color: #5c4f45;
+}
+
+.icon-emoji {
+  border-radius: 13px;
+  background: #ffffff;
+  border: 1.5px solid #e9dfd2;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.75), 0 1.5px 3px rgba(107, 93, 82, 0.08);
+}
+
+.icon-label {
+  color: #5c4f45;
+}
+
+.app-icon-notification-dot {
+  background: #d9a29a;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.92);
+}
+
+.text-widget {
+  color: #5c4f45;
+}
+
+.spacer-editor {
+  border: 1.5px dashed #e9dfd2;
+  color: #c9bcac;
+}
+
+.image-widget-placeholder {
+  border: 1.5px dashed #e9dfd2;
+  color: #9a8c7e;
+}
+
+.widget-placeholder {
+  border-radius: 16px;
+}
+
+/* ── 深色模式：与门厅 chrome 同步 ── */
+@media (prefers-color-scheme: dark) {
+  .home-page {
+    background:
+      var(--home-background-image) center / cover no-repeat,
+      #1f1928;
+  }
+
+  .home-header h1 {
+    color: #f3eaf2;
+    text-shadow: none;
+  }
+
+  .home-header p,
+  .home-notice {
+    color: #b3a6b3;
+  }
+
+  .edit-button,
+  .primary,
+  .ghost,
+  .home-page-switch,
+  .home-mode-toggle {
+    background: rgba(42, 34, 51, 0.86);
+    border-color: rgba(243, 234, 242, 0.17);
+    color: #f3eaf2;
+    box-shadow: none;
+  }
+
+  .home-page-switch button,
+  .home-mode-toggle button {
+    color: #b3a6b3;
+  }
+
+  .home-page-switch button.active,
+  .home-mode-toggle button.active {
+    background: rgba(255, 143, 189, 0.2);
+    color: #ff8fbd;
+  }
+
+  .home-page .glass-card {
+    background: #2a2233;
+    border-color: rgba(243, 234, 242, 0.17);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+
+  .appearance-toolbar h2,
+  .icon-editor-toolbar h2,
+  .app-icon-button,
+  .icon-label,
+  .text-widget {
+    color: #f3eaf2;
+  }
+
+  .appearance-toolbar label,
+  .icon-editor-toolbar label,
+  .widget-controls label,
+  .background-controls span,
+  .widget-controls select,
+  .widget-upload,
+  .home-notice {
+    color: #b3a6b3;
+  }
+
+  .widget-controls select,
+  .widget-upload {
+    background: #2a2233;
+    border-color: rgba(243, 234, 242, 0.17);
+  }
+
+  .checkin-streak-hero,
+  .checkin-metrics-mini,
+  .weekly-day-item small {
+    color: #b3a6b3;
+  }
+
+  .checkin-streak-hero strong {
+    color: #ff8fbd;
+  }
+
+  .checkin-stamp-button,
+  .checkin-stamp-button.unchecked,
+  .checkin-stamp-button.checked {
+    background: linear-gradient(to right, rgba(255, 143, 189, 0.16), rgba(255, 143, 189, 0.26));
+    border-color: rgba(255, 143, 189, 0.4);
+    color: #f3eaf2;
+    box-shadow: none;
+  }
+
+  .weekly-dot.unchecked {
+    border-color: rgba(243, 234, 242, 0.25);
+  }
+
+  .weekly-dot.checked {
+    border-color: #ff8fbd;
+    background: rgba(255, 143, 189, 0.3);
+    color: #ffffff;
+  }
+
+  .weekly-dot.today {
+    box-shadow: 0 0 0 3px rgba(255, 143, 189, 0.16);
+  }
+
+  .icon-emoji {
+    background: #2a2233;
+    border-color: rgba(243, 234, 242, 0.17);
+    box-shadow: none;
+  }
+
+  .app-icon-notification-dot {
+    background: #ff8fbd;
+    box-shadow: 0 0 0 2px rgba(42, 34, 51, 0.92);
+  }
+
+  .spacer-editor,
+  .image-widget-placeholder {
+    border-color: rgba(243, 234, 242, 0.2);
+    color: #8b7e8c;
+  }
+}
