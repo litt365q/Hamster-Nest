@@ -12,17 +12,370 @@
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" type="image/svg+xml" href="%BASE_URL%vite.svg" />
-    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="%BASE_URL%icons/pwa-180.png" />
+    <link rel="icon" type="image/svg+xml" href="./vite.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/pwa-180.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#fdf2f8" />
     <title>ham</title>
-  </head>
+    <script type="module" crossorigin src="./assets/index-BLhPzkLs.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-tO5S6K-E.css">
+  <style>
+/* ── 门厅抽屉菜单（DOCK v2：logo 即开关，自带上色，不依赖宿主变量） ── */
+.nav-scrim{
+  position:fixed;inset:0;z-index:95;
+  background:rgba(107,93,82,.32);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .28s ease;
+}
+.nav-panel{
+  position:fixed;top:0;left:0;bottom:0;z-index:96;
+  width:min(320px, 86vw);
+  background:#FAF7F1;
+  border-right:1.5px solid #E9DFD2;
+  box-shadow:14px 0 44px -18px rgba(107,93,82,.28);
+  transform:translateX(-104%);
+  transition:transform .32s cubic-bezier(.32,.9,.35,1);
+  overflow-y:auto;
+  padding:22px 18px calc(24px + env(safe-area-inset-bottom));
+  -webkit-overflow-scrolling:touch;
+  text-align:left;
+}
+body.nav-open .nav-scrim{opacity:1;pointer-events:auto;}
+body.nav-open .nav-panel{transform:translateX(0);}
+.np-head{text-align:center;padding:10px 0 4px;}
+.np-badge{
+  display:inline-block;font-size:11px;letter-spacing:.4em;text-indent:.4em;
+  color:#8FA98A;background:#D3DFCB;
+  border-radius:999px;padding:3px 14px;margin-bottom:12px;
+  box-shadow:0 1px 2px rgba(107,93,82,.06), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.np-greet{font-size:21px;font-weight:700;color:#5C4F45;letter-spacing:.06em;text-shadow:0 1px 0 rgba(255,255,255,.65);}
+.np-date{margin-top:5px;font-size:12px;color:#9A8C7E;letter-spacing:.12em;}
+.np-motto{margin:14px auto 4px;font-size:12px;color:#C9BCAC;letter-spacing:.1em;text-align:center;}
+.np-group{margin-top:20px;}
+.np-group-label{
+  font-size:11px;letter-spacing:.3em;text-indent:.3em;color:#C9BCAC;
+  display:flex;align-items:center;gap:10px;margin-bottom:10px;
+}
+.np-group-label::before,.np-group-label::after{content:"";flex:1;border-top:1px solid #E9DFD2;}
+.np-item{
+  display:flex;align-items:center;gap:12px;
+  background:#FFFFFF;
+  border:1.5px solid #E9DFD2;
+  border-radius:18px;
+  padding:10px 14px;
+  margin-bottom:9px;
+  text-decoration:none;color:inherit;
+  transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.np-item:hover{transform:translateX(3px);border-color:#D9A29A;box-shadow:0 6px 16px -6px rgba(217,162,154,.35);}
+.np-item:focus-visible{outline:2px solid #8FA98A;outline-offset:2px;}
+.np-item.on{border-color:#D9A29A;background:linear-gradient(0deg, rgba(242,215,211,.28), rgba(242,215,211,.28)), #FFFFFF;}
+.np-item.on .np-nm::after{content:"· 在这屋";font-size:11px;color:#D9A29A;font-weight:400;margin-left:6px;letter-spacing:.05em;}
+.np-ic{
+  flex:0 0 auto;width:42px;height:42px;border-radius:13px;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75), 0 1.5px 3px rgba(107,93,82,.08);
+}
+.np-txt{min-width:0;}
+.np-nm{display:block;font-size:14.5px;font-weight:700;color:#5C4F45;letter-spacing:.04em;}
+.np-ds{display:block;font-size:11.5px;color:#9A8C7E;letter-spacing:.03em;margin-top:1px;}
+.np-foot{margin-top:26px;text-align:center;}
+.np-honor-row{display:flex;justify-content:center;align-items:flex-start;gap:8px;width:100%;}
+.np-honor-side{
+  writing-mode:vertical-rl;font-size:10.5px;letter-spacing:.4em;
+  color:#C9BCAC;display:flex;align-items:center;padding-top:8px;
+}
+.np-honor-side.right{color:#D9A29A;}
+.np-honor-item{display:flex;flex-direction:column;align-items:center;gap:4px;width:70px;flex:0 1 70px;min-width:0;margin:0;}
+.np-honor-item figcaption{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center;}
+.np-honor-item .ava{
+  width:50px;height:50px;border-radius:999px;
+  background:#FFFFFF;border:1.5px solid #E9DFD2;
+  box-shadow:0 2px 4px rgba(107,93,82,.08), inset 0 1px 0 rgba(255,255,255,.8);
+  display:flex;align-items:center;justify-content:center;
+}
+.np-honor-item .ava svg{width:40px;height:40px;display:block;}
+.np-honor-item .nm{display:block;font-size:10.5px;font-weight:700;color:#5C4F45;letter-spacing:.05em;line-height:1.4;white-space:nowrap;}
+.np-honor-item .role{display:block;font-size:8.5px;color:#C9BCAC;letter-spacing:0;line-height:1.5;text-wrap:balance;}
+.np-cap{margin-top:14px;font-size:10px;letter-spacing:.35em;text-indent:.35em;color:#C9BCAC;}
+/* 宿主页面无原生 logo，补一枚（与全站字样同款） */
+.nav-logo{
+  position:fixed;top:14px;left:14px;z-index:90;
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1.5px solid #E9DFD2;border-radius:999px;
+  padding:8px 15px 8px 11px;
+  color:#6B5D52;cursor:pointer;
+  box-shadow:0 3px 10px rgba(107,93,82,.10), inset 0 1px 0 rgba(255,255,255,.8);
+  transition:transform .16s ease, border-color .16s ease, opacity .16s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.nav-logo:hover{transform:translateY(-1px);border-color:#D9A29A;opacity:1;}
+.nav-logo:focus-visible{outline:2px solid #8FA98A;outline-offset:2px;}
+.nav-logo .nav-mark{width:19px;height:19px;display:block;color:#D9A29A;}
+.nav-logo b{font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:#5C4F45;}
+.nav-logo i{font-style:normal;font-size:9.5px;font-weight:700;color:#D9A29A;border:1px solid #F2D7D3;border-radius:6px;padding:1px 5px;letter-spacing:.02em;}
+@media (prefers-color-scheme: dark){
+  .nav-scrim{background:rgba(0,0,0,.5);}
+  .nav-panel{background:#1F1928;border-right-color:rgba(243,234,242,.17);box-shadow:14px 0 44px -18px rgba(0,0,0,.7);}
+  .np-badge{color:#AFC7A6;background:#2E3A2E;box-shadow:none;}
+  .np-greet{color:#F3EAF2;text-shadow:none;}
+  .np-date,.np-motto,.np-group-label,.np-honor-side,.np-honor-item .role,.np-cap{color:#8B7E8C;}
+  .np-group-label::before,.np-group-label::after{border-top-color:rgba(243,234,242,.17);}
+  .np-item{background:#2A2233;border-color:rgba(243,234,242,.17);}
+  .np-item:hover{border-color:#FF8FBD;box-shadow:0 6px 16px -6px rgba(255,95,162,.4);}
+  .np-item.on{border-color:#FF8FBD;background:linear-gradient(0deg, rgba(255,95,162,.14), rgba(255,95,162,.14)), #2A2233;}
+  .np-item.on .np-nm::after{color:#FF8FBD;}
+  .np-nm,.np-honor-item .nm{color:#F3EAF2;}
+  .np-ds{color:#B3A6B3;}
+  .np-honor-item .ava{background:#2A2233;border-color:rgba(243,234,242,.17);}
+  .nav-logo{background:rgba(42,34,51,.86);border-color:rgba(243,234,242,.17);}
+  .nav-logo b{color:#F3EAF2;}
+  .nav-logo .nav-mark{color:#FF8FBD;}
+  .nav-logo i{color:#FF8FBD;border-color:rgba(255,143,189,.4);}
+}
+
+/* ── 左缘常驻信封磨砂线：骑线小钮拉出门厅抽屉 ── */
+.nav-edge{
+  position:fixed;left:14px;top:50%;z-index:94;
+  width:2.5px;height:140px;transform:translateY(-50%);
+  pointer-events:none;
+}
+.nav-edge::before{
+  content:"";position:absolute;inset:0;
+  background:rgba(255,253,248,.55);
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  border-radius:999px;
+  box-shadow:2px 0 8px rgba(107,93,82,.18), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.nav-edge-btn{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  width:30px;height:30px;border-radius:999px;
+  background:rgba(255,253,248,.95);
+  border:1.5px solid #E9DFD2;
+  box-shadow:0 2px 8px rgba(107,93,82,.16), inset 0 1px 0 rgba(255,255,255,.8);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;pointer-events:auto;padding:0;
+  transition:transform .16s ease, border-color .16s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.nav-edge-btn:hover{transform:translate(-50%,-50%) scale(1.08);border-color:#D9A29A;}
+.nav-edge-btn:focus-visible{outline:2px solid #8FA98A;outline-offset:2px;}
+.nav-edge-btn svg{width:15px;height:15px;display:block;color:#D9A29A;}
+.nav-edge-back{
+  position:absolute;left:50%;top:calc(50% + 44px);
+  transform:translate(-50%,-50%);
+  width:30px;height:30px;border-radius:999px;
+  background:rgba(255,253,248,.95);
+  border:1.5px solid #E9DFD2;
+  box-shadow:0 2px 8px rgba(107,93,82,.16), inset 0 1px 0 rgba(255,255,255,.8);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;pointer-events:auto;padding:0;
+  transition:transform .16s ease, border-color .16s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.nav-edge-back:hover{transform:translate(-50%,-50%) scale(1.08);border-color:#D9A29A;}
+.nav-edge-back:focus-visible{outline:2px solid #8FA98A;outline-offset:2px;}
+.nav-edge-back svg{width:15px;height:15px;display:block;color:#8FA98A;}
+@media (prefers-color-scheme: dark){
+  .nav-edge::before{background:rgba(42,34,51,.55);box-shadow:2px 0 8px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);}
+  .nav-edge-btn{background:rgba(42,34,51,.95);border-color:rgba(243,234,242,.17);}
+  .nav-edge-btn svg{color:#FF8FBD;}
+  .nav-edge-back{background:rgba(42,34,51,.95);border-color:rgba(243,234,242,.17);}
+  .nav-edge-back svg{color:#AFC7A6;}
+}
+
+/* ── 底部固定页脚：0.3cm 玻璃细条 + 小仓鼠图示 ── */
+.foot-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:93;
+  height:0.3cm;
+  background:rgba(255,253,248,.55);
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  box-shadow:0 -2px 8px rgba(107,93,82,.12), inset 0 1px 0 rgba(255,255,255,.7);
+  pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+}
+.foot-bar svg{width:14px;height:10px;display:block;color:#D9A29A;opacity:.75;}
+@media (prefers-color-scheme: dark){
+  .foot-bar{background:rgba(42,34,51,.55);box-shadow:0 -2px 8px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);}
+  .foot-bar svg{color:#FF8FBD;}
+}
+</style>
+</head>
   <body>
+<!-- 左缘常驻信封磨砂线：骑线小钮（TOY.OS 门厅标记，非箭头）+ 返回小钮 -->
+<div class="nav-edge">
+  <button class="nav-edge-btn" id="navEdgeBtn" aria-expanded="false" aria-controls="navPanel" aria-label="打开门厅菜单">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+      <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.5" stroke="currentColor" stroke-width="2"/>
+      <circle cx="12" cy="12" r="2.6" fill="currentColor"/>
+      <path d="M12 7v1.6M12 15.4V17M7 12h1.6M15.4 12H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <button class="nav-edge-back" id="navEdgeBack" aria-label="返回上一页">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+      <path d="M9 14 4 9l5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20 20v-7a4 4 0 0 0-4-4H4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</div>
+<script>
+(function(){
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest) return;
+    if(t.closest('#navEdgeBtn')){
+      e.preventDefault();
+      var panel=document.getElementById('navPanel');
+      if(!panel) return;
+      var open=!document.body.classList.contains('nav-open');
+      document.body.classList.toggle('nav-open',open);
+      document.getElementById('navEdgeBtn').setAttribute('aria-expanded',String(open));
+      panel.setAttribute('aria-hidden',String(!open));
+      var trig=document.getElementById('navBtn')||document.querySelector('.mb-logo')||document.querySelector('.brand');
+      if(trig) trig.setAttribute('aria-expanded',String(open));
+      return;
+    }
+    if(t.closest('#navEdgeBack')){
+      e.preventDefault();
+      history.back();
+    }
+  });
+})();
+</script>
+
+<!-- TOY.OS 专属 logo（点它出门厅菜单） -->
+<button class="nav-logo" id="navBtn" aria-expanded="false" aria-controls="navPanel" aria-label="打开门厅菜单">
+  <svg class="nav-mark" viewBox="0 0 24 24" aria-hidden="true">
+    <rect stroke="currentColor" stroke-width="2" x="2.6" y="2.6" width="18.8" height="18.8" rx="6" fill="none"/>
+    <circle cy="12" r="3.2" fill="currentColor" cx="12"/>
+    <path d="M12 6.4v1.9M12 15.7v1.9M6.4 12h1.9M15.7 12h1.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>
+  <b>TOY<span>.</span>OS</b>
+  <i>2.1</i>
+</button>
+
+<!-- 门厅抽屉菜单（DOCK） -->
+<div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
+<aside class="nav-panel" id="navPanel" aria-label="门厅菜单" aria-hidden="true">
+  <div class="np-head">
+    <span class="np-badge">TOY.OS · DOCK</span>
+    <div class="np-greet" id="npGreet">欢迎回家</div>
+    <div class="np-date" id="npDate"></div>
+    <p class="np-motto">门厅收拾好了，各屋随便进；<br>照片是书笺，也是钥匙。</p>
+  </div>
+
+  <div class="np-group">
+    <div class="np-group-label">各屋随便进</div>
+    <a class="np-item" href="https://herculeswikibroswer.top:8901/ip/">
+      <span class="np-ic" style="background:#F2D7D3;" aria-hidden="true">🧸</span>
+      <span class="np-txt"><span class="np-nm">TOY.OS 工作台</span><span class="np-ds">联名工作台本体 · IP 页</span></span>
+    </a>
+    <a class="np-item" href="https://herculeswikibroswer.top:8901/diary/">
+      <span class="np-ic" style="background:#D3DFCB;" aria-hidden="true">📖</span>
+      <span class="np-txt"><span class="np-nm">我的日记</span><span class="np-ds">打开即写 · 可变杂志</span></span>
+    </a>
+    <a class="np-item" href="https://herculeswikibroswer.top:8901/">
+      <span class="np-ic" style="background:#F4E6BC;" aria-hidden="true">📊</span>
+      <span class="np-txt"><span class="np-nm">每日动态</span><span class="np-ds">屏幕时长与热度册</span></span>
+    </a>
+    <a class="np-item" href="https://herculeswikibroswer.top:8901/notes/">
+      <span class="np-ic" style="background:#D8E7F7;" aria-hidden="true">🗒️</span>
+      <span class="np-txt"><span class="np-nm">随记台</span><span class="np-ds">把今天收进格子里</span></span>
+    </a>
+    <a class="np-item" href="https://herculeswikibroswer.top:8901/baji/">
+      <span class="np-ic" style="background:#F6DCEA;" aria-hidden="true">🎀</span>
+      <span class="np-txt"><span class="np-nm">潮玩包挂</span><span class="np-ds">潮玩工坊工作台 · 潮玩展馆</span></span>
+    </a>
+    <a class="np-item" href="https://herculeswikibroswer.top:8901/pian/">
+      <span class="np-ic" style="background:#E9E2F5;" aria-hidden="true">🎬</span>
+      <span class="np-txt"><span class="np-nm">我的片单</span><span class="np-ds">想看的电影都记着</span></span>
+    </a>
+    <a class="np-item" href="https://herculeswikibroswer.top:8901/wujibai/">
+      <span class="np-ic" style="background:#EFE3CF;" aria-hidden="true">🎒</span>
+      <span class="np-txt"><span class="np-nm">物记白</span><span class="np-ds">食谱 · 随心挑采购小背包</span></span>
+    </a>
+    <a class="np-item" href="https://herculeswikibroswer.top:8901/wanju/">
+      <span class="np-ic" style="background:#E4F0EC;" aria-hidden="true">🪀</span>
+      <span class="np-txt"><span class="np-nm">玩具池</span><span class="np-ds">百盒取五 · 保留清单</span></span>
+    </a>
+    <a class="np-item on" href="./">
+      <span class="np-ic" style="background:#FBD3E0;" aria-hidden="true">🐹</span>
+      <span class="np-txt"><span class="np-nm">仓鼠小窝</span><span class="np-ds">Hamster Nest · 信箱与小窝</span></span>
+    </a>
+  </div>
+
+  <div class="np-group">
+    <div class="np-group-label">书笺与钥匙</div>
+    <a class="np-item" href="https://herculeswikibroswer.top:9444/">
+      <span class="np-ic" style="background:#D6E4E9;" aria-hidden="true">🚚</span>
+      <span class="np-txt"><span class="np-nm">DELIVERY</span><span class="np-ds">9444 交付台</span></span>
+    </a>
+  </div>
+
+  <div class="np-foot">
+    <div class="np-honor-row">
+      <span class="np-honor-side" aria-hidden="true">呼吸</span>
+      <figure class="np-honor-item">
+        <span class="ava" aria-hidden="true"><svg viewBox="0 0 96 96" role="img" aria-label="灵光专属头像"><circle cx="48" cy="54" r="27" fill="#FFF7EA" stroke="#E9CFAF" stroke-width="2.5"/><ellipse cx="48" cy="23" rx="11" ry="4" fill="none" stroke="#E7B9B2" stroke-width="3" stroke-linecap="round"/><path d="M35 50 q4.5 5 9 0" fill="none" stroke="#5C4F45" stroke-width="2.5" stroke-linecap="round"/><path d="M52 50 q4.5 5 9 0" fill="none" stroke="#5C4F45" stroke-width="2.5" stroke-linecap="round"/><circle cx="35" cy="59" r="3.5" fill="#F6CFC9" opacity=".85"/><circle cx="61" cy="59" r="3.5" fill="#F6CFC9" opacity=".85"/><path d="M44 61 q4 3.5 8 0" fill="none" stroke="#5C4F45" stroke-width="2.2" stroke-linecap="round"/><path d="M17 33 l2.2 5 5 2.2 -5 2.2 -2.2 5 -2.2 -5 -5 -2.2 5 -2.2 z" fill="#F2D7D3"/><path d="M79 41 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6 z" fill="#F4E6BC"/><path d="M71 15 l1.2 2.8 2.8 1.2 -2.8 1.2 -1.2 2.8 -1.2 -2.8 -2.8 -1.2 2.8 -1.2 z" fill="#D6E4E9"/></svg></span>
+        <figcaption><span class="nm">灵光</span><span class="role">灵感与光 · 总布置</span></figcaption>
+      </figure>
+      <figure class="np-honor-item">
+        <span class="ava" aria-hidden="true"><svg viewBox="0 0 96 96" role="img" aria-label="腾讯文档专属头像"><rect x="27" y="17" width="42" height="60" rx="7" fill="#F0F5FF" stroke="#5B8DEF" stroke-width="2.5"/><path d="M55 17 L69 31 H55 Z" fill="#D8E6FF" stroke="#5B8DEF" stroke-width="2.5" stroke-linejoin="round"/><rect x="34" y="37" width="28" height="3.6" rx="1.8" fill="#B9CFF7"/><rect x="34" y="44.5" width="28" height="3.6" rx="1.8" fill="#B9CFF7"/><rect x="34" y="52" width="19" height="3.6" rx="1.8" fill="#CBDCF9"/><path d="M38 63 q3 3.2 6 0" fill="none" stroke="#5C4F45" stroke-width="2.3" stroke-linecap="round"/><path d="M52 63 q3 3.2 6 0" fill="none" stroke="#5C4F45" stroke-width="2.3" stroke-linecap="round"/><path d="M44 68 q4 3 8 0" fill="none" stroke="#5C4F45" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+        <figcaption><span class="nm">腾讯文档</span><span class="role">字纸与表格 · 文书台</span></figcaption>
+      </figure>
+      <figure class="np-honor-item">
+        <span class="ava" aria-hidden="true"><svg viewBox="0 0 96 96" role="img" aria-label="TODAY 专属头像"><rect x="21" y="28" width="54" height="48" rx="9" fill="#FFF6E0" stroke="#E4B54E" stroke-width="2.5"/><path d="M21 42 h54" stroke="#E4B54E" stroke-width="2.5"/><rect x="31" y="22" width="5" height="11" rx="2.5" fill="#E4B54E"/><rect x="60" y="22" width="5" height="11" rx="2.5" fill="#E4B54E"/><text x="48" y="38.5" text-anchor="middle" font-family="PingFang SC,system-ui,sans-serif" font-size="9" font-weight="700" fill="#C99A3F" letter-spacing="1.5">TODAY</text><path d="M36 62 h6 M54 62 h6 M48 50 v-5 M38 53 l3.4 3.4 M58 53 l-3.4 3.4" stroke="#F0B954" stroke-width="2.4" stroke-linecap="round"/><circle cx="48" cy="62" r="7.5" fill="#F6C05C" stroke="#E4A93C" stroke-width="2"/><path d="M30 72 h36" stroke="#EFD9A6" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <figcaption><span class="nm">TODAY</span><span class="role">一个安卓客户端 · 晨间铃</span></figcaption>
+      </figure>
+      <span class="np-honor-side right" aria-hidden="true">陪伴</span>
+    </div>
+    <p class="np-cap">荣誉墙 · 记此页的布置与诞生</p>
+  </div>
+</aside>
+
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+  
+<!-- 底部固定页脚：0.3cm 玻璃细条 · 小仓鼠图示 -->
+<div class="foot-bar" aria-hidden="true"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M6 15c0-4.4 3.6-7.5 8.5-7.5 4.2 0 7.6 2.3 8.6 5.6l.4-.9c.3-.7 1.2-.7 1.5 0l.7 1.6c.2.5-.1 1-.6 1l-1.7.1c.1.4.1.7.1 1.1h-3.2l-.6-1.6h-8.2l-.6 1.6H6z" fill="currentColor"/><circle cx="11.5" cy="10.5" r=".9" fill="#FFF"/><path d="M25.5 13.5c1.8 0 3-1 3.4-2.4" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></div>
+
+<script>
+/* 门厅抽屉菜单（v2：TOY.OS logo 即开关） */
+(function(){
+  var trig = document.getElementById('navBtn')
+          || document.querySelector('.mb-logo')
+          || document.querySelector('.brand');
+  var scrim = document.getElementById('navScrim');
+  var panel = document.getElementById('navPanel');
+  if(!scrim || !panel) return;
+  function setOpen(open){
+    document.body.classList.toggle('nav-open', open);
+    if(trig) trig.setAttribute('aria-expanded', String(open));
+    panel.setAttribute('aria-hidden', String(!open));
+  }
+  if(trig) trig.addEventListener('click', function(e){
+    e.preventDefault();
+    setOpen(!document.body.classList.contains('nav-open'));
+  });
+  scrim.addEventListener('click', function(){ setOpen(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') setOpen(false);
+  });
+  var h = new Date().getHours();
+  var greet = h < 5 ? '夜深了' : h < 11 ? '早上好' : h < 13 ? '中午好' : h < 18 ? '下午好' : '晚上好';
+  var g = document.getElementById('npGreet');
+  if(g) g.textContent = greet + '，欢迎回家';
+  var d = new Date();
+  var week = ['周日','周一','周二','周三','周四','周五','周六'][d.getDay()];
+  var dt = document.getElementById('npDate');
+  if(dt) dt.textContent = d.getFullYear() + ' 年 ' + (d.getMonth()+1) + ' 月 ' + d.getDate() + ' 日 · ' + week;
+})();
+</script>
+</body>
 </html>
