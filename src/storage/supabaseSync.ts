@@ -84,7 +84,7 @@ import type {
 import { supabase } from '../supabase/client'
 import type { Json } from '../supabase/database.types'
 
-const FORUM_USER_AUTHOR_NAME = '串串'
+const FORUM_USER_AUTHOR_NAME = '陛下'
 
 type SessionRow = {
   id: string
@@ -4720,8 +4720,8 @@ export const decideAgentCouncilProposal = async (payload: {
   const message = note
     ? note
     : nextExecutor
-      ? `串串拍板：${statusLabel}，指派 ${nextExecutor} 执行`
-      : `串串拍板：${statusLabel}`
+      ? `陛下拍板：${statusLabel}，指派 ${nextExecutor} 执行`
+      : `陛下拍板：${statusLabel}`
   const { error: insertError } = await supabase.from('agent_council').insert({
     user_id: userId,
     speaker: payload.speaker ?? 'chuanchuan',

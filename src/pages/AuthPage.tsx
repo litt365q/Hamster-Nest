@@ -117,8 +117,8 @@ const AuthPage = ({ user }: AuthPageProps) => {
         <div className="hamster-logo" aria-hidden="true">
           <span className="auth-logo-icon" />
         </div>
-        <h1 className="ui-title">Welcome to Hamster Nest</h1>
-        <p className="subtitle">Enter your password to unlock your secret lair</p>
+        <h1 className="ui-title">欢迎来到皇宫</h1>
+        <p className="subtitle">凭验证进入陛下的窝</p>
         <label className="field">
           <span className="field-label">邮箱地址</span>
           <div className="input-shell">

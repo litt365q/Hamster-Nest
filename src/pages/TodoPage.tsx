@@ -37,7 +37,7 @@ type CalendarTodoMeta = {
 }
 
 const CREATED_BY_META: Record<TodoCreatedBy, { emoji: string; label: string }> = {
-  串串: { emoji: '🐹', label: '串串' },
+  串串: { emoji: '👑', label: '陛下' },
   syzygy: { emoji: '💙', label: 'syzygy' },
 }
 
@@ -699,7 +699,7 @@ const TodoPage = () => {
                 value={editor.createdBy}
                 onChange={(event) => setEditor({ ...editor, createdBy: event.target.value as TodoCreatedBy })}
               >
-                <option value="串串">🐹 串串</option>
+                <option value="串串">👑 陛下</option>
                 <option value="syzygy">💙 syzygy</option>
               </select>
             </label>
