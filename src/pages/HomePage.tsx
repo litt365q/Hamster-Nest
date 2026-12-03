@@ -16,9 +16,11 @@ import {
 } from "../storage/supabaseSync";
 import {
   createImageKey,
+  loadActiveHomeLayoutPage,
   loadHomeSettings,
   loadImageDataUrl,
   removeImageData,
+  saveActiveHomeLayoutPage,
   saveHomeSettings,
   saveImageDataUrl,
   type AppIconConfig,
@@ -218,7 +220,7 @@ const HomePage = ({ user, onOpenChat, hasUnreadLetters = false, mode = "default"
   );
   const [notice, setNotice] = useState<string | null>(null);
 
-  const [activePage, setActivePage] = useState<HomeLayoutPageId>("page1");
+  const [activePage, setActivePage] = useState<HomeLayoutPageId>(() => loadActiveHomeLayoutPage());
   const [pageLayouts, setPageLayouts] = useState<Record<
     HomeLayoutPageId,
     HomePageLayoutState
@@ -866,6 +868,7 @@ const HomePage = ({ user, onOpenChat, hasUnreadLetters = false, mode = "default"
 
   const handleSwitchPage = (page: HomeLayoutPageId) => {
     setActivePage(page);
+    saveActiveHomeLayoutPage(page);
   };
 
   const canAddWidget = decoratedWidgetCount < MAX_WIDGETS;

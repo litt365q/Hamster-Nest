@@ -338,6 +338,30 @@ export const loadHomeSettings = (): HomeSettingsState | null => {
   return legacy
 }
 
+// 主页停驻页：记住上次停在哪一页，下次打开还在那一页
+const ACTIVE_PAGE_STORAGE_KEY = 'hamster_home_active_page_v1'
+const ACTIVE_PAGE_VALUES: HomeLayoutPageId[] = ['page1', 'page2', 'page3']
+
+export const loadActiveHomeLayoutPage = (): HomeLayoutPageId => {
+  try {
+    const raw = localStorage.getItem(ACTIVE_PAGE_STORAGE_KEY)
+    if (raw && ACTIVE_PAGE_VALUES.includes(raw as HomeLayoutPageId)) {
+      return raw as HomeLayoutPageId
+    }
+  } catch {
+    // localStorage 不可用（隐私模式等）时静默回落到 page1
+  }
+  return 'page1'
+}
+
+export const saveActiveHomeLayoutPage = (page: HomeLayoutPageId) => {
+  try {
+    localStorage.setItem(ACTIVE_PAGE_STORAGE_KEY, page)
+  } catch {
+    // 写失败不影响切换本身
+  }
+}
+
 export const saveHomeSettings = (state: HomeSettingsState) => {
   const pageLayouts = state.pageLayouts ?? DEFAULT_PAGE_LAYOUTS
   const nextState: HomeSettingsState = {
