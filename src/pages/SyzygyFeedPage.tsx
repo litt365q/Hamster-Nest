@@ -3,6 +3,7 @@ import type { MouseEvent } from 'react'
 import type { User } from '@supabase/supabase-js'
 import { useNavigate } from 'react-router-dom'
 import ConfirmDialog from '../components/ConfirmDialog'
+import { toyConfirm } from '../components/toyDialog'
 import MarkdownRenderer from '../components/MarkdownRenderer'
 import type { SyzygyPost, SyzygyReply } from '../types'
 import {
@@ -459,22 +460,22 @@ const SyzygyFeedPage = ({ user, snackAiConfig, entryMode = 'phone' }: SyzygyFeed
     }
   }
 
-  const handlePermanentDeletePostClick = (e: MouseEvent<HTMLButtonElement>, postId: string) => {
+  const handlePermanentDeletePostClick = async (e: MouseEvent<HTMLButtonElement>, postId: string) => {
     e.preventDefault()
     e.stopPropagation()
     console.log('[recycle] permanent delete clicked', { module: 'syzygy', kind: 'post', id: postId })
-    const ok = window.confirm('确定彻底删除？此操作不可恢复。')
+    const ok = await toyConfirm({ title: '彻底删除', description: '确定彻底删除？此操作不可恢复。', danger: true })
     if (!ok) {
       return
     }
     void handlePermanentDeletePost(postId)
   }
 
-  const handlePermanentDeleteReplyClick = (e: MouseEvent<HTMLButtonElement>, replyId: string) => {
+  const handlePermanentDeleteReplyClick = async (e: MouseEvent<HTMLButtonElement>, replyId: string) => {
     e.preventDefault()
     e.stopPropagation()
     console.log('[recycle] permanent delete clicked', { module: 'syzygy', kind: 'reply', id: replyId })
-    const ok = window.confirm('确定彻底删除？此操作不可恢复。')
+    const ok = await toyConfirm({ title: '彻底删除', description: '确定彻底删除？此操作不可恢复。', danger: true })
     if (!ok) {
       return
     }

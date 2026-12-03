@@ -8,6 +8,7 @@ import {
   getPromptTemplateLabel,
 } from '../lib/promptPresentation'
 import { supabase } from '../supabase/client'
+import { toyConfirm } from '../components/toyDialog'
 import type { Json } from '../supabase/database.types'
 import './HamsterConsolePage.css'
 
@@ -529,7 +530,7 @@ const HamsterConsolePage = ({ user }: { user: User | null }) => {
 
   const handleCodexControl = async (action: 'wake' | 'sleep') => {
     if (!supabase || !scopedUserId || desktopRequest.current) return
-    if (action === 'sleep' && !window.confirm('关闭 Mini 上的 ChatGPT 桌面 App 会断开官方远程连接，也可能中断桌面任务。确定关闭？')) return
+    if (action === 'sleep' && !(await toyConfirm({ title: '关闭桌面 App', description: '关闭 Mini 上的 ChatGPT 桌面 App 会断开官方远程连接，也可能中断桌面任务。确定关闭？' }))) return
     const controller = new AbortController()
     desktopRequest.current = controller
     const timeout = setTimeout(() => controller.abort(), 40000)

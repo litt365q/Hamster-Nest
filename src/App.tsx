@@ -4,6 +4,7 @@ import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 're
 import ChatPage, { type ChatInjectionOptions } from './pages/ChatPage'
 import AuthPage from './pages/AuthPage'
 import SessionsDrawer from './components/SessionsDrawer'
+import { toyAlert } from './components/toyDialog'
 import type { ChatMessage, ChatSession, ChatToolCallStatus, ExtractMessageInput, LetterEntry, UserSettings } from './types'
 import {
   createSession,
@@ -985,7 +986,7 @@ const App = () => {
           applySnapshot(updatedSessions, updatedMessages)
         } catch (error) {
           console.warn('写入云端消息失败', error)
-          window.alert('发送失败，请稍后重试。')
+          void toyAlert('发送失败，请稍后重试。')
           return
         }
 
@@ -1160,12 +1161,12 @@ const App = () => {
           const { data } = await supabase.auth.getSession()
           const accessToken = data.session?.access_token
           if (!accessToken) {
-            window.alert('登录状态异常，请重新登录')
+            void toyAlert('登录状态异常，请重新登录')
             return
           }
           const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
           if (!anonKey) {
-            window.alert('Supabase 环境变量未配置')
+            void toyAlert('Supabase 环境变量未配置')
             return
           }
           let linkedLetters: LetterEntry[] = []
@@ -1637,7 +1638,7 @@ const App = () => {
             pending: false,
           })
           applySnapshot(sessionsRef.current, failedMessages)
-          window.alert('回复失败，请稍后重试。')
+          void toyAlert('回复失败，请稍后重试。')
         } finally {
           setIsStreaming(false)
           streamingControllerRef.current = null

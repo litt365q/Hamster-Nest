@@ -10,6 +10,7 @@ import {
   updateMemoEntry,
 } from '../storage/supabaseSync'
 import { formatLocalTimestamp } from '../utils/time'
+import { toyConfirm } from '../components/toyDialog'
 import './MemoPage.css'
 
 type FilterMode = 'or' | 'and'
@@ -224,7 +225,7 @@ const MemoPage = () => {
     if (!editor?.entryId || saving) {
       return
     }
-    const confirmed = window.confirm('确认删除这条备忘录吗？数据将被彻底删除，无法恢复。')
+    const confirmed = await toyConfirm({ title: '删除备忘录', description: '确认删除这条备忘录吗？数据将被彻底删除，无法恢复。', danger: true })
     if (!confirmed) {
       return
     }

@@ -29,6 +29,7 @@ import {
   type HomePageLayoutState,
 } from "../storage/homeLayout";
 import SyzygyFeedEntryCard from "../components/SyzygyFeedEntryCard";
+import { toyPrompt } from "../components/toyDialog";
 import "./HomePage.css";
 import "./HomePage.toy.css";
 
@@ -898,15 +899,16 @@ const HomePage = ({ user, onOpenChat, hasUnreadLetters = false, mode = "default"
       : true
     : true;
 
-  const handleAddTextWidget = () => {
+  const handleAddTextWidget = async () => {
     if (!canAddWidget) {
       setNotice(`最多只能放 ${MAX_WIDGETS} 个组件`);
       return;
     }
     const id = `widget-text-${Date.now()}`;
-    const text = window
-      .prompt("输入文本组件内容", "今天也要开心撸仓鼠！")
-      ?.trim();
+    const text = await toyPrompt({
+      title: "输入文本组件内容",
+      defaultValue: "今天也要开心撸仓鼠！",
+    });
     if (!text) {
       return;
     }
@@ -1251,20 +1253,22 @@ const HomePage = ({ user, onOpenChat, hasUnreadLetters = false, mode = "default"
               )}
             </header>
 
-            <div className="home-page-switch" role="tablist" aria-label="主页分页">
-              {PAGE_IDS.map((page) => (
-                <button
-                  key={page}
-                  type="button"
-                  role="tab"
-                  aria-selected={activePage === page}
-                  className={activePage === page ? "active" : ""}
-                  onClick={() => handleSwitchPage(page)}
-                >
-                  {PAGE_LABELS[page]}
-                </button>
-              ))}
-            </div>
+            {isSettingsPage ? (
+              <div className="home-page-switch" role="tablist" aria-label="主页分页">
+                {PAGE_IDS.map((page) => (
+                  <button
+                    key={page}
+                    type="button"
+                    role="tab"
+                    aria-selected={activePage === page}
+                    className={activePage === page ? "active" : ""}
+                    onClick={() => handleSwitchPage(page)}
+                  >
+                    {PAGE_LABELS[page]}
+                  </button>
+                ))}
+              </div>
+            ) : null}
 
             {notice ? <p className="home-notice">{notice}</p> : null}
 

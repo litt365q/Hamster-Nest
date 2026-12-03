@@ -14,6 +14,7 @@ import {
   updateTodoItemStatus,
   type TodoDashboardData,
 } from '../storage/supabaseSync'
+import { toyConfirm } from '../components/toyDialog'
 import './TimelinePage.css'
 import './TodoPage.css'
 
@@ -335,7 +336,7 @@ const TodoPage = () => {
   }
 
   const handleDeleteTodo = async (todo: TodoItem) => {
-    const confirmed = window.confirm(`确认删除待办「${todo.title}」吗？此操作不可撤销。`)
+    const confirmed = await toyConfirm({ title: '删除待办', description: `确认删除待办「${todo.title}」吗？此操作不可撤销。`, danger: true })
     if (!confirmed) {
       return
     }
@@ -355,11 +356,14 @@ const TodoPage = () => {
 
   const handleDeleteCategory = async (category: TodoCategory) => {
     const categoryTodos = todosByCategory.get(category.id) ?? []
-    const confirmed = window.confirm(
-      categoryTodos.length > 0
-        ? `确认删除类目「${category.name}」吗？该类目下的 ${categoryTodos.length} 条待办也会一起删除，此操作不可撤销。`
-        : `确认删除类目「${category.name}」吗？此操作不可撤销。`,
-    )
+    const confirmed = await toyConfirm({
+      title: '删除类目',
+      description:
+        categoryTodos.length > 0
+          ? `确认删除类目「${category.name}」吗？该类目下的 ${categoryTodos.length} 条待办也会一起删除，此操作不可撤销。`
+          : `确认删除类目「${category.name}」吗？此操作不可撤销。`,
+      danger: true,
+    })
     if (!confirmed) {
       return
     }

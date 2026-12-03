@@ -8,6 +8,7 @@ import {
   updateTimelineEntry,
 } from '../storage/supabaseSync'
 import { RECORD_SOURCE_OPTIONS, getRecordSourceLabel } from '../constants/recordSources'
+import { toyConfirm } from '../components/toyDialog'
 import './TimelinePage.css'
 
 type TimelineEditorState = {
@@ -217,7 +218,7 @@ const TimelinePage = () => {
     if (!editor?.entryId || saving) {
       return
     }
-    const confirmed = window.confirm('确认删除这条时间轴记录吗？删除后不可恢复。')
+    const confirmed = await toyConfirm({ title: '删除记录', description: '确认删除这条时间轴记录吗？删除后不可恢复。', danger: true })
     if (!confirmed) {
       return
     }

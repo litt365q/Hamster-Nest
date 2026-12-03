@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../supabase/client'
+import { toyConfirm } from '../components/toyDialog'
 import type { ChatSession, LetterEntry } from '../types'
 import {
   createLetter,
@@ -305,7 +306,7 @@ const LettersPage = ({
     if (!activeLetter || deletingLetterId) {
       return
     }
-    const confirmed = window.confirm('确定删除这封来信吗？')
+    const confirmed = await toyConfirm({ title: '删除来信', description: '确定删除这封来信吗？', danger: true })
     if (!confirmed) {
       return
     }
