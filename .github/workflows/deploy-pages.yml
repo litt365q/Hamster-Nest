@@ -20,20 +20,44 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Build
-        run: npm run build
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+
+      - name: Build redirect to the VPS home
+        run: |
+          mkdir -p dist
+          cat > dist/index.html <<'HTML'
+          <!doctype html>
+          <html lang="zh-CN">
+          <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <meta http-equiv="refresh" content="0;url=https://herculeswikibroswer.top/hamster/" />
+            <link rel="canonical" href="https://herculeswikibroswer.top/hamster/" />
+            <title>皇宫 · 已迁往新址</title>
+            <style>
+              html,body{height:100%;margin:0}
+              body{display:flex;align-items:center;justify-content:center;background:#FAF7F1;color:#6B5D52;
+                   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+              a{color:#8A6F5A}
+              .box{text-align:center;line-height:1.9;padding:24px}
+              .sub{font-size:13px;opacity:.65}
+            </style>
+          </head>
+          <body>
+            <div class="box">
+              <p>皇宫已迁往新址，正在带你过去……</p>
+              <p class="sub">如果没有自动跳转，请点 <a href="https://herculeswikibroswer.top/hamster/">herculeswikibroswer.top/hamster/</a></p>
+            </div>
+            <script>
+              location.replace("https://herculeswikibroswer.top/hamster/" + location.hash);
+            </script>
+          </body>
+          </html>
+          HTML
+          cp dist/index.html dist/404.html
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
