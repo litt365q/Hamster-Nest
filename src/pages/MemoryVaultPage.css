@@ -1,4 +1,6 @@
 .memory-page {
+  /* .app-shell 是固定高度的纵向 flex，不设 flex-shrink: 0 页面会被压到一屏高（见事件集的同款注释）。 */
+  flex-shrink: 0;
   min-height: 100vh;
   min-height: 100dvh;
   max-width: 720px;

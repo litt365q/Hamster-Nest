@@ -8,7 +8,7 @@ const SUPABASE_ANON_KEY = process.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiAiSFM
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
-  base: mode === 'production' ? '/Hamster-Nest/' : '/',
+  base: process.env.VITE_BASE || (mode === 'production' ? '/Hamster-Nest/' : '/'),
   plugins: [react()],
   define: {
     'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(SUPABASE_URL),
